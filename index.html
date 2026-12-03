@@ -3116,6 +3116,32 @@ main,
   text-align: center;
 }
 
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-error {
+  padding: 9px 11px;
+  border: 1px solid rgba(255, 120, 120, 0.32);
+  border-radius: 8px;
+  background: rgba(255, 120, 120, 0.09);
+  color: #ffb4b4;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.signup-form .btn[disabled] {
+  opacity: 0.72;
+  cursor: progress;
+}
+
 .signup-success {
   margin-top: 24px;
   text-align: center;
@@ -4339,30 +4365,34 @@ main,
       <svg class="icon" aria-hidden="true"><use href="#i-close"/></svg>
     </button>
     <div class="dialog-head">
-      <span class="eyebrow eyebrow--compact"><i></i>Демо-режим</span>
+      <span class="eyebrow eyebrow--compact"><i></i>Ранний доступ</span>
       <h3 id="signup-title">Создайте первую серию</h3>
-      <p>Оставьте почту и тему — покажем, как X собирает ролик и ставит его в очередь.</p>
+      <p>Оставьте почту и тему — мы свяжемся с вами и покажем, как X собирает ролик и ставит его в очередь.</p>
       <span class="modal-plan" id="modal-plan">Бесплатный старт</span>
     </div>
     <form class="signup-form" id="signup-form">
       <label class="field">
         <span>Email</span>
-        <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required>
+        <input type="email" name="email" autocomplete="email" placeholder="you@example.com" maxlength="120" required>
       </label>
       <label class="field">
         <span>О чём серия?</span>
-        <input type="text" name="theme" autocomplete="off" placeholder="Например: загадки космоса" required>
+        <input type="text" name="theme" autocomplete="off" placeholder="Например: загадки космоса" maxlength="120" required>
       </label>
+      <div class="hp-field" aria-hidden="true">
+        <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label>
+      </div>
       <button class="btn btn-primary btn-block" type="submit">
-        Создать демо-серию
+        Отправить заявку
         <svg class="icon" aria-hidden="true"><use href="#i-spark"/></svg>
       </button>
-      <p class="form-note">Это интерактивный прототип: данные не отправляются на сервер.</p>
+      <p class="form-error" id="form-error" role="alert" hidden>Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.</p>
+      <p class="form-note">Отправляя форму, вы соглашаетесь на обработку контактных данных для связи по заявке.</p>
     </form>
     <div class="signup-success" id="signup-success" hidden>
       <span class="success-icon"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span>
-      <h4>Серия поставлена в очередь</h4>
-      <p>Тема «<span id="success-theme">ваша тема</span>» готова к генерации. В рабочем продукте здесь запустился бы первый ролик.</p>
+      <h4>Заявка отправлена</h4>
+      <p>Мы получили тему «<span id="success-theme">ваша тема</span>» и свяжемся с вами по указанной почте.</p>
       <button class="btn btn-primary btn-block" type="button" data-close-signup>Отлично</button>
     </div>
   </dialog>
@@ -4539,6 +4569,10 @@ main,
   var success = document.getElementById("signup-success");
   var planLabel = document.getElementById("modal-plan");
   var successTheme = document.getElementById("success-theme");
+  var formError = document.getElementById("form-error");
+  var currentPlan = "Бесплатный старт";
+  var submitButton = form ? form.querySelector('button[type="submit"]') : null;
+  var submitHtml = submitButton ? submitButton.innerHTML : "";
   var openButtons = Array.prototype.slice.call(
     document.querySelectorAll("[data-open-signup]")
   );
@@ -4551,6 +4585,11 @@ main,
       form.hidden = false;
     }
     if (success) success.hidden = true;
+    if (formError) formError.hidden = true;
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.innerHTML = submitHtml;
+    }
 
     if (planLabel) {
       var plan = trigger && trigger.dataset ? trigger.dataset.plan : "";
@@ -4561,6 +4600,7 @@ main,
       } else {
         planLabel.textContent = "Бесплатный старт";
       }
+      currentPlan = planLabel.textContent.replace(/^Тариф\s+/, "");
     }
 
     if (typeof dialog.showModal === "function") {
@@ -4614,16 +4654,91 @@ main,
     });
   }
 
+  var LEAD_ENDPOINT =
+    "https://api.callmebot.com/text.php?user=" + encodeURIComponent("@Awqhdh");
+
+  function buildLeadMessage(email, theme, plan) {
+    var lines = [
+      "🎬 Новая заявка с X",
+      "",
+      "📧 Email: " + email,
+      "🎯 Тема: " + theme
+    ];
+    if (plan) lines.push("💳 Тариф: " + plan);
+    lines.push(
+      "",
+      "🕒 " +
+        new Date().toLocaleString("ru-RU", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        })
+    );
+    return lines.join("\n");
+  }
+
   if (form) {
     form.addEventListener("submit", function (event) {
       event.preventDefault();
 
       var data = new FormData(form);
+
+      if (String(data.get("website") || "").trim()) {
+        return;
+      }
+
+      var email = String(data.get("email") || "").trim();
       var theme = String(data.get("theme") || "").trim() || "ваша тема";
 
-      if (successTheme) successTheme.textContent = theme;
-      form.hidden = true;
-      if (success) success.hidden = false;
+      if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+        if (formError) {
+          formError.textContent =
+            "Проверьте адрес почты — кажется, в нём опечатка.";
+          formError.hidden = false;
+        }
+        return;
+      }
+
+      if (formError) formError.hidden = true;
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Отправляем…";
+      }
+
+      var url =
+        LEAD_ENDPOINT +
+        "&text=" +
+        encodeURIComponent(buildLeadMessage(email, theme, currentPlan)) +
+        "&html=no&r=" +
+        Date.now();
+
+      var request;
+      try {
+        request = fetch(url, { method: "GET", mode: "no-cors" });
+      } catch (error) {
+        request = Promise.reject(error);
+      }
+
+      request
+        .then(function () {
+          if (successTheme) successTheme.textContent = theme;
+          form.hidden = true;
+          if (success) success.hidden = false;
+          if (submitButton) submitButton.innerHTML = submitHtml;
+        })
+        .catch(function () {
+          if (submitButton) {
+            submitButton.disabled = false;
+            submitButton.innerHTML = submitHtml;
+          }
+          if (formError) {
+            formError.textContent =
+              "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.";
+            formError.hidden = false;
+          }
+        });
     });
   }
 
