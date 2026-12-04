@@ -3142,6 +3142,52 @@ main,
   cursor: progress;
 }
 
+/* ---------- Mock controls ---------- */
+
+[data-open-signup] {
+  cursor: pointer;
+}
+
+[data-open-signup]:not(button):not(a):focus-visible {
+  outline: 2px solid rgba(124, 92, 255, 0.8);
+  outline-offset: 2px;
+}
+
+.scene-play[data-open-signup],
+.voice-play[data-open-signup] {
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.scene-play[data-open-signup]:hover,
+.voice-play[data-open-signup]:hover {
+  transform: scale(1.08);
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(124, 92, 255, 0.3);
+}
+
+.side-item[data-open-signup]:hover {
+  border-color: rgba(124, 92, 255, 0.22);
+  background: rgba(124, 92, 255, 0.1);
+  color: #e8e2ff;
+}
+
+.mini-link[data-open-signup]:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.platform-item[data-open-signup]:hover {
+  border-color: rgba(124, 92, 255, 0.4);
+  background: rgba(124, 92, 255, 0.08);
+  color: #e8e2ff;
+}
+
+.demo-generate[data-open-signup]:hover,
+.editor-chips span[data-open-signup]:hover,
+.autopilot[data-open-signup]:hover {
+  filter: brightness(1.15);
+}
+
 .signup-success {
   margin-top: 24px;
   text-align: center;
@@ -3817,11 +3863,11 @@ main,
             </div>
             <div class="app-body">
               <aside class="app-sidebar">
-                <span class="side-item is-active"><svg class="icon"><use href="#i-home"/></svg>Обзор</span>
-                <span class="side-item"><svg class="icon"><use href="#i-layers"/></svg>Серии</span>
-                <span class="side-item"><svg class="icon"><use href="#i-calendar"/></svg>Календарь</span>
-                <span class="side-item"><svg class="icon"><use href="#i-chart"/></svg>Аналитика</span>
-                <span class="side-item"><svg class="icon"><use href="#i-music"/></svg>Каналы</span>
+                <span class="side-item is-active" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-home"/></svg>Обзор</span>
+                <span class="side-item" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-layers"/></svg>Серии</span>
+                <span class="side-item" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-calendar"/></svg>Календарь</span>
+                <span class="side-item" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-chart"/></svg>Аналитика</span>
+                <span class="side-item" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-music"/></svg>Каналы</span>
                 <div class="side-meter">
                   <div class="side-meter-head"><span>Видео в месяце</span><b>12 / 62</b></div>
                   <div class="meter"><i></i></div>
@@ -3845,7 +3891,7 @@ main,
                       <span class="scene-orb scene-orb--two"></span>
                       <span class="scene-lines"></span>
                       <span class="scene-hook">98% людей не знают,<br><em>что скрывает океан</em></span>
-                      <span class="scene-play"><svg class="icon"><use href="#i-play"/></svg></span>
+                      <span class="scene-play" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-play"/></svg></span>
                       <span class="scene-caption"><b>Факт 01</b> Марианская впадина</span>
                       <span class="scene-progress"><i></i></span>
                       <span class="scene-controls">
@@ -3861,7 +3907,7 @@ main,
                     <div class="mini-card schedule-mini">
                       <div class="mini-card-head">
                         <span><svg class="icon"><use href="#i-calendar"/></svg>Ближайшие публикации</span>
-                        <span class="mini-link">Все</span>
+                        <span class="mini-link" data-open-signup title="Оставить заявку">Все</span>
                       </div>
                       <div class="schedule-row">
                         <span class="platform-dot platform-dot--tiktok"></span>
@@ -3937,10 +3983,10 @@ main,
         <div class="platform-strip" data-reveal>
           <span class="platform-label">Публикуйте туда, где уже есть аудитория</span>
           <div class="platform-list">
-            <span class="platform-item"><svg class="icon"><use href="#i-music"/></svg>TikTok</span>
-            <span class="platform-item"><svg class="icon"><use href="#i-video"/></svg>YouTube Shorts</span>
-            <span class="platform-item"><svg class="icon"><use href="#i-instagram"/></svg>Instagram Reels</span>
-            <span class="platform-item"><span class="vk-mark">VK</span>Клипы</span>
+            <span class="platform-item" role="button" tabindex="0" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-music"/></svg>TikTok</span>
+            <span class="platform-item" role="button" tabindex="0" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-video"/></svg>YouTube Shorts</span>
+            <span class="platform-item" role="button" tabindex="0" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-instagram"/></svg>Instagram Reels</span>
+            <span class="platform-item" role="button" tabindex="0" data-open-signup title="Оставить заявку"><span class="vk-mark">VK</span>Клипы</span>
           </div>
         </div>
       </div>
@@ -3964,7 +4010,7 @@ main,
               <div class="demo-prompt-head"><span class="demo-dot"></span>Новая серия</div>
               <div class="demo-input">Загадки древних цивилизаций<span class="cursor"></span></div>
               <div class="demo-tags"><span>История</span><span>Мистика</span><span>+4</span></div>
-              <div class="demo-generate"><svg class="icon"><use href="#i-spark"/></svg>Сгенерировать план</div>
+              <div class="demo-generate" role="button" tabindex="0" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-spark"/></svg>Сгенерировать план</div>
             </div>
           </article>
 
@@ -3982,7 +4028,7 @@ main,
                 <span class="clip clip--four"></span>
                 <span class="playhead"></span>
               </div>
-              <div class="editor-chips"><span><svg class="icon"><use href="#i-captions"/></svg>Субтитры</span><span><svg class="icon"><use href="#i-wave"/></svg>Голос</span><span><svg class="icon"><use href="#i-music"/></svg>Музыка</span></div>
+              <div class="editor-chips"><span role="button" tabindex="0" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-captions"/></svg>Субтитры</span><span role="button" tabindex="0" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-wave"/></svg>Голос</span><span role="button" tabindex="0" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-music"/></svg>Музыка</span></div>
             </div>
           </article>
 
@@ -3992,7 +4038,7 @@ main,
             <h3>Включите автопилот</h3>
             <p>Подключите каналы и задайте расписание. Новые видео будут выходить без вашего участия.</p>
             <div class="step-demo step-demo--calendar">
-              <div class="demo-calendar-head"><span>Расписание</span><span class="autopilot"><i></i>Вкл</span></div>
+              <div class="demo-calendar-head"><span>Расписание</span><span class="autopilot" role="button" tabindex="0" data-open-signup title="Оставить заявку"><i></i>Вкл</span></div>
               <div class="demo-calendar-row"><span class="day">Пн</span><span class="cal-bar cal-bar--tiktok"></span><span class="cal-time">18:00</span><svg class="icon"><use href="#i-check"/></svg></div>
               <div class="demo-calendar-row"><span class="day">Ср</span><span class="cal-bar cal-bar--reels"></span><span class="cal-time">12:30</span><svg class="icon"><use href="#i-check"/></svg></div>
               <div class="demo-calendar-row"><span class="day">Пт</span><span class="cal-bar cal-bar--shorts"></span><span class="cal-time">09:00</span><svg class="icon"><use href="#i-clock"/></svg></div>
@@ -4036,7 +4082,7 @@ main,
             <h3>Живой голос без микрофона</h3>
             <p>Библиотека голосов и клонирование вашего. Паузы, ударения и темп адаптированы под короткий формат.</p>
             <div class="voice-demo">
-              <div class="voice-demo-top"><span class="voice-avatar voice-avatar--teal">X</span><div><b>Ваш голос</b><span>Клонирован · 0:18 образец</span></div><span class="voice-play"><svg class="icon"><use href="#i-play"/></svg></span></div>
+              <div class="voice-demo-top"><span class="voice-avatar voice-avatar--teal">X</span><div><b>Ваш голос</b><span>Клонирован · 0:18 образец</span></div><span class="voice-play" role="button" tabindex="0" data-open-signup title="Оставить заявку"><svg class="icon"><use href="#i-play"/></svg></span></div>
               <div class="big-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div class="voice-demo-foot"><span>0:12</span><span>0:34</span></div>
             </div>
@@ -4579,6 +4625,7 @@ main,
 
   function openDialog(trigger) {
     if (!dialog) return;
+    if (dialog.open) return;
 
     if (form) {
       form.reset();
@@ -4621,11 +4668,24 @@ main,
     document.body.classList.remove("modal-open");
   }
 
+  function activateSignup(button) {
+    setNav(false);
+    openDialog(button);
+  }
+
   openButtons.forEach(function (button) {
     button.addEventListener("click", function () {
-      setNav(false);
-      openDialog(button);
+      activateSignup(button);
     });
+
+    if (button.tagName !== "BUTTON" && button.tagName !== "A") {
+      button.addEventListener("keydown", function (event) {
+        if (event.key === "Enter" || event.key === " " || event.key === "Spacebar") {
+          event.preventDefault();
+          activateSignup(button);
+        }
+      });
+    }
   });
 
   if (dialog) {
