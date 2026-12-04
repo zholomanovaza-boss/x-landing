@@ -4774,6 +4774,34 @@ main,
         "&html=no&r=" +
         Date.now();
 
+      var finished = false;
+      var successTimer = null;
+
+      function showSuccess() {
+        if (finished) return;
+        finished = true;
+        if (successTimer) clearTimeout(successTimer);
+        if (successTheme) successTheme.textContent = theme;
+        form.hidden = true;
+        if (success) success.hidden = false;
+        if (submitButton) submitButton.innerHTML = submitHtml;
+      }
+
+      function showFailure() {
+        if (finished) return;
+        finished = true;
+        if (successTimer) clearTimeout(successTimer);
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.innerHTML = submitHtml;
+        }
+        if (formError) {
+          formError.textContent =
+            "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.";
+          formError.hidden = false;
+        }
+      }
+
       var request;
       try {
         request = fetch(url, { method: "GET", mode: "no-cors" });
@@ -4781,24 +4809,12 @@ main,
         request = Promise.reject(error);
       }
 
-      request
-        .then(function () {
-          if (successTheme) successTheme.textContent = theme;
-          form.hidden = true;
-          if (success) success.hidden = false;
-          if (submitButton) submitButton.innerHTML = submitHtml;
-        })
-        .catch(function () {
-          if (submitButton) {
-            submitButton.disabled = false;
-            submitButton.innerHTML = submitHtml;
-          }
-          if (formError) {
-            formError.textContent =
-              "Не удалось отправить заявку. Проверьте соединение и попробуйте ещё раз.";
-            formError.hidden = false;
-          }
-        });
+      // Кросс-доменный ответ CallMeBot непрозрачен и иногда не приходит вовсе.
+      // Заявка при этом уже уходит, поэтому показываем успех по таймауту,
+      // чтобы посетитель не застрял на «Отправляем…».
+      successTimer = setTimeout(showSuccess, 3000);
+
+      request.then(showSuccess).catch(showFailure);
     });
   }
 
